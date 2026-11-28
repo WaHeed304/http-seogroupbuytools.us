@@ -1,6 +1,6 @@
 import './style.css';
 import { renderNav, renderFooter, bindChrome } from './site.js';
-import { DISPLAY_TOOLS } from './catalog.js';
+import { DISPLAY_TOOLS, logoImg } from './catalog.js';
 
 const app = document.querySelector('#app');
 
@@ -22,9 +22,12 @@ app.innerHTML = `
           (t) => `
           <article class="catalog-card" data-name="${t.name.toLowerCase()}">
             <div class="top">
-              <img src="${t.logo}" alt="${t.name}" loading="lazy" />
+              ${logoImg(t.logo, t.name)}
               <div>
                 <h3>${t.name}</h3>
+                <div class="price-row" style="border:0;padding:0;margin:4px 0 0">
+                  <span class="price">$${t.price}/mo</span>
+                </div>
               </div>
             </div>
             <a class="buy" href="${t.cart}" target="_blank" rel="noopener noreferrer">Buy Now →</a>

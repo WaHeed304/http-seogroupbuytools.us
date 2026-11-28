@@ -1,89 +1,188 @@
 import { LOGOS } from './packs.js';
-import { PRODUCTS, ALL_TOOLS, PLAN_CARDS, cartFor } from './products.js';
+import { PRODUCTS, ALL_TOOLS, PLAN_CARDS, cartFor, priceFor } from './products.js';
 
-const L = (domain) => `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+const favicon = (domain) => `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+const clearbit = (domain) => `https://logo.clearbit.com/${domain}`;
 
-function logoFromName(name) {
+/** Brand domain for original logos */
+function domainFor(name) {
   const n = name.toLowerCase();
-  if (n.includes('chat') || n.includes('gpt')) return LOGOS.openai;
+  if (n.includes('semrush') || n.includes('semru')) return 'semrush.com';
+  if (n.includes('ahref') || n.includes('aherfs')) return 'ahrefs.com';
+  if (n.includes('chatgpt') || (n.includes('chat') && n.includes('gpt'))) return 'openai.com';
+  if (n.includes('bypass') || n.includes('gpt')) return n.includes('bypass') ? 'bypassgpt.ai' : 'openai.com';
+  if (n.includes('claude')) return 'anthropic.com';
+  if (n.includes('canva')) return 'canva.com';
+  if (n.includes('grammar')) return 'grammarly.com';
+  if (n.includes('capcut')) return 'capcut.com';
+  if (n.includes('moz')) return 'moz.com';
+  if (n.includes('majestic')) return 'majestic.com';
+  if (n.includes('envato')) return 'envato.com';
+  if (n.includes('freepik')) return 'freepik.com';
+  if (n.includes('jasper')) return 'jasper.ai';
+  if (n.includes('udemy')) return 'udemy.com';
+  if (n.includes('coursera')) return 'coursera.org';
+  if (n.includes('helium')) return 'helium10.com';
+  if (n.includes('jungle')) return 'junglescout.com';
+  if (n.includes('netflix')) return 'netflix.com';
+  if (n.includes('prime')) return 'primevideo.com';
+  if (n.includes('spyfu')) return 'spyfu.com';
+  if (n.includes('quill')) return 'quillbot.com';
+  if (n.includes('story')) return 'storyblocks.com';
+  if (n.includes('midjourney')) return 'midjourney.com';
+  if (n.includes('similar')) return 'similarweb.com';
+  if (n.includes('skill')) return 'skillshare.com';
+  if (n.includes('turnitin')) return 'turnitin.com';
+  if (n.includes('leonardo')) return 'leonardo.ai';
+  if (n.includes('invideo')) return 'invideo.io';
+  if (n.includes('kwfinder') || n.includes('mangools')) return 'mangools.com';
+  if (n.includes('uber')) return 'neilpatel.com';
+  if (n.includes('copy.ai') || n.includes('copy ai')) return 'copy.ai';
+  if (n.includes('writesonic')) return 'writesonic.com';
+  if (n.includes('writehuman')) return 'writehuman.ai';
+  if (n.includes('writerzen')) return 'writerzen.com';
+  if (n.includes('wordtune')) return 'wordtune.com';
+  if (n.includes('wordhero')) return 'wordhero.co';
+  if (n.includes('wordai') || n.includes('word ai')) return 'wordai.com';
+  if (n.includes('wordtracker')) return 'wordtracker.com';
+  if (n.includes('gpl') || n.includes('wordpress') || n.includes('theme')) return 'wordpress.org';
+  if (n.includes('indexification')) return 'indexification.com';
+  if (n.includes('chaupal')) return 'chaupal.tv';
+  if (n.includes('eleven')) return 'elevenlabs.io';
+  if (n.includes('screaming')) return 'screamingfrog.co.uk';
+  if (n.includes('surfer')) return 'surferseo.com';
+  if (n.includes('vidiq')) return 'vidiq.com';
+  if (n.includes('heygen')) return 'heygen.com';
+  if (n.includes('grok')) return 'x.ai';
+  if (n.includes('adobe')) return 'adobe.com';
+  if (n.includes('youtube')) return 'youtube.com';
+  if (n.includes('serpstat')) return 'serpstat.com';
+  if (n.includes('answer')) return 'answerthepublic.com';
+  if (n.includes('woorank')) return 'woorank.com';
+  if (n.includes('seoptimer')) return 'seoptimer.com';
+  if (n.includes('buzzsumo')) return 'buzzsumo.com';
+  if (n.includes('buzzstream')) return 'buzzstream.com';
+  if (n.includes('spin')) return 'spinrewriter.com';
+  if (n.includes('rytr')) return 'rytr.me';
+  if (n.includes('jenni')) return 'jenni.ai';
+  if (n.includes('hix')) return 'hix.ai';
+  if (n.includes('quetext')) return 'quetext.com';
+  if (n.includes('crello') || n.includes('vista')) return 'create.vista.com';
+  if (n.includes('vecteezy')) return 'vecteezy.com';
+  if (n.includes('picsart')) return 'picsart.com';
+  if (n.includes('fotojet')) return 'fotojet.com';
+  if (n.includes('iconscout') || n.includes('icon scout')) return 'iconscout.com';
+  if (n.includes('renderforest')) return 'renderforest.com';
+  if (n.includes('epidemic')) return 'epidemicsound.com';
+  if (n.includes('motion')) return 'motionarray.com';
+  if (n.includes('prezi')) return 'prezi.com';
+  if (n.includes('scribd')) return 'scribd.com';
+  if (n.includes('linkedin')) return 'linkedin.com';
+  if (n.includes('salehoo')) return 'salehoo.com';
+  if (n.includes('ecomhunt')) return 'ecomhunt.com';
+  if (n.includes('viral')) return 'viral-launch.com';
+  if (n.includes('se ranking') || n.includes('seranking')) return 'seranking.com';
+  if (n.includes('keyword tool') || n.includes('keywordtool')) return 'keywordtool.io';
+  if (n.includes('keywords everywhere')) return 'keywordseverywhere.com';
+  if (n.includes('keyword reveal')) return 'keywordrevealer.com';
+  if (n.includes('picmonkey')) return 'picmonkey.com';
+  if (n.includes('slidebean')) return 'slidebean.com';
+  if (n.includes('stealth')) return 'stealthwriter.ai';
+  if (n.includes('you.ai') || n.includes('you ai')) return 'you.com';
+  if (n.includes('designs')) return 'designs.ai';
+  if (n.includes('neuron')) return 'neuronwriter.com';
+  if (n.includes('frase')) return 'frase.io';
+  if (n.includes('unbounce')) return 'unbounce.com';
+  if (n.includes('adspy')) return 'adspy.com';
+  if (n.includes('bigspy')) return 'bigspy.com';
+  if (n.includes('spyhero')) return 'spyhero.com';
+  if (n.includes('gamma')) return 'gamma.app';
+  if (n.includes('spamzilla')) return 'spamzilla.io';
+  if (n.includes('vyond')) return 'vyond.com';
+  if (n.includes('amztracker')) return 'amztracker.com';
+  if (n.includes('ispionage')) return 'ispionage.com';
+  if (n.includes('exploding')) return 'explodingtopics.com';
+  if (n.includes('sell the trend') || n.includes('sellthetrend')) return 'sellthetrend.com';
+  if (n.includes('videoblock') || n.includes('audioblock')) return 'storyblocks.com';
+  if (n.includes('article forge')) return 'articleforge.com';
+  if (n.includes('article builder')) return 'articlebuilder.net';
+  if (n.includes('copymatic')) return 'copymatic.ai';
+  if (n.includes('closers')) return 'closerscopy.com';
+  if (n.includes('smartcopy') || n.includes('smart copy')) return 'smartcopy.co';
+  if (n.includes('seo site') || n.includes('seositecheckup')) return 'seositecheckup.com';
+  if (n.includes('seo profiler')) return 'seoprofiler.com';
+  if (n.includes('niche scraper')) return 'nichesraper.com';
+  if (n.includes('semscoop')) return 'semscoop.com';
+  if (n.includes('sider')) return 'sider.ai';
+  if (n.includes('sora')) return 'openai.com';
+  if (n.includes('murf')) return 'murf.ai';
+  if (n.includes('prowly')) return 'prowly.com';
+  if (n.includes('tuberanker')) return 'tuberanker.com';
+  if (n.includes('alexa')) return 'alexa.com';
+  if (n.includes('katteb')) return 'katteb.com';
+  if (n.includes('pepper')) return 'peppercontent.io';
+  if (n.includes('pipio')) return 'pipio.ai';
+  if (n.includes('freshdrop')) return 'freshdrop.com';
+  if (n.includes('stencil')) return 'getstencil.com';
+  if (n.includes('pizap')) return 'pizap.com';
+  if (n.includes('crunchyroll')) return 'crunchyroll.com';
+  if (n.includes('animoto')) return 'animoto.com';
+  if (n.includes('pictory')) return 'pictory.ai';
+  if (n.includes('lsigraph') || n.includes('lsi graph')) return 'lsigraph.com';
+  if (n.includes('creative fabrica')) return 'creativefabrica.com';
+  if (n.includes('graphicstock') || n.includes('stock')) return 'graphicstock.com';
+  if (n.includes('rewritify')) return 'rewritify.ai';
+  if (n.includes('google one') || n.includes('google')) return 'one.google.com';
+  if (n.includes('textwizard')) return 'textwizard.com';
+  if (n.includes('smhack')) return 'smhack.io';
+  if (n.includes('pillbanana')) return 'pillbanana.com';
+  if (n.includes('pexda')) return 'pexda.com';
+  if (n.includes('cbengine')) return 'cbengine.com';
+  return 'google.com';
+}
+
+function localLogo(name) {
+  const n = name.toLowerCase();
+  if (n.includes('chat') || (n.includes('gpt') && !n.includes('bypass'))) return LOGOS.openai;
   if (n.includes('claude')) return LOGOS.claude;
   if (n.includes('canva')) return LOGOS.canva;
   if (n.includes('semrush') || n.includes('semru')) return LOGOS.semrush;
-  if (n.includes('ahref') || n.includes('aherfs')) return LOGOS.ahrefs;
   if (n.includes('grammar')) return LOGOS.grammarly;
   if (n.includes('capcut')) return LOGOS.capcut;
   if (n.includes('moz')) return LOGOS.moz;
   if (n.includes('majestic')) return LOGOS.majestic;
   if (n.includes('envato')) return LOGOS.envato;
-  if (n.includes('freepik')) return LOGOS.freepik;
   if (n.includes('jasper')) return LOGOS.jasper;
   if (n.includes('udemy')) return LOGOS.udemy;
-  if (n.includes('coursera')) return LOGOS.coursera;
   if (n.includes('helium')) return LOGOS.helium10;
   if (n.includes('jungle')) return LOGOS.junglescout;
   if (n.includes('netflix')) return LOGOS.netflix;
   if (n.includes('prime')) return LOGOS.prime;
-  if (n.includes('spyfu')) return LOGOS.spyfu;
   if (n.includes('quill')) return LOGOS.quillbot;
-  if (n.includes('story')) return LOGOS.storyblocks;
   if (n.includes('midjourney')) return LOGOS.midjourney;
-  if (n.includes('similar')) return LOGOS.similarweb;
-  if (n.includes('skill')) return LOGOS.skillshare;
-  if (n.includes('turnitin')) return LOGOS.turnitin;
-  if (n.includes('leonardo')) return LOGOS.leonard;
-  if (n.includes('invideo')) return LOGOS.invideo;
-  if (n.includes('kwfinder') || n.includes('mangools')) return LOGOS.kwfinder;
-  if (n.includes('uber')) return LOGOS.ubersuggest;
-  if (n.includes('copy')) return LOGOS.copyai;
-  if (n.includes('write')) return LOGOS.writesonic;
-  if (n.includes('gpl') || n.includes('index') || n.includes('wordpress') || n.includes('theme'))
-    return LOGOS.wordpress;
-  if (n.includes('chaupal')) return LOGOS.chaupal;
-  if (n.includes('eleven')) return L('elevenlabs.io');
-  if (n.includes('screaming')) return L('screamingfrog.co.uk');
-  if (n.includes('surfer')) return L('surferseo.com');
-  if (n.includes('vidiq')) return L('vidiq.com');
-  if (n.includes('heygen')) return L('heygen.com');
-  if (n.includes('grok')) return L('x.ai');
-  if (n.includes('adobe')) return L('adobe.com');
-  if (n.includes('youtube')) return L('youtube.com');
-  if (n.includes('serpstat')) return L('serpstat.com');
-  if (n.includes('answer')) return L('answerthepublic.com');
-  if (n.includes('woorank')) return L('woorank.com');
-  if (n.includes('seoptimer')) return L('seoptimer.com');
-  if (n.includes('buzzsumo')) return L('buzzsumo.com');
-  if (n.includes('buzzstream')) return L('buzzstream.com');
-  if (n.includes('wordai') || n.includes('word ai')) return L('wordai.com');
-  if (n.includes('spin')) return L('spinrewriter.com');
-  if (n.includes('rytr')) return L('rytr.me');
-  if (n.includes('jenni')) return L('jenni.ai');
-  if (n.includes('hix')) return L('hix.ai');
-  if (n.includes('quetext')) return L('quetext.com');
-  if (n.includes('bypass')) return L('bypassgpt.ai');
-  if (n.includes('crello') || n.includes('vista')) return L('vista.com');
-  if (n.includes('vecteezy')) return L('vecteezy.com');
-  if (n.includes('picsart')) return L('picsart.com');
-  if (n.includes('fotojet')) return L('fotojet.com');
-  if (n.includes('iconscout')) return L('iconscout.com');
-  if (n.includes('renderforest')) return L('renderforest.com');
-  if (n.includes('epidemic')) return L('epidemicsound.com');
-  if (n.includes('motion')) return L('motionarray.com');
-  if (n.includes('prezi')) return L('prezi.com');
-  if (n.includes('scribd')) return L('scribd.com');
-  if (n.includes('linkedin')) return L('linkedin.com');
-  if (n.includes('salehoo')) return L('salehoo.com');
-  if (n.includes('ecomhunt')) return L('ecomhunt.com');
-  if (n.includes('viral')) return L('viral-launch.com');
-  if (n.includes('se ranking') || n.includes('seranking')) return L('seranking.com');
-  if (n.includes('keyword tool') || n.includes('keywordtool')) return L('keywordtool.io');
-  if (n.includes('wordtracker')) return L('wordtracker.com');
-  if (n.includes('picmonkey')) return L('picmonkey.com');
-  if (n.includes('slidebean')) return L('slidebean.com');
-  if (n.includes('stealth')) return L('stealthwriter.ai');
-  if (n.includes('you.com') || n.includes('you ai')) return L('you.com');
-  if (n.includes('designs.ai') || n.includes('designs ai')) return L('designs.ai');
-  return LOGOS.notion;
+  if (n.includes('spotify')) return LOGOS.spotify;
+  if (n.includes('notion')) return LOGOS.notion;
+  return null;
 }
+
+/** Original brand logo — local file, else Clearbit, with favicon fallback */
+function logoFromName(name) {
+  const domain = domainFor(name);
+  const local = localLogo(name);
+  return {
+    src: local || clearbit(domain),
+    fallback: favicon(domain),
+    domain,
+  };
+}
+
+function logoImg(logo, alt) {
+  const src = typeof logo === 'string' ? logo : logo.src;
+  const fallback = typeof logo === 'string' ? logo : logo.fallback;
+  return `<img src="${src}" alt="${alt}" loading="lazy" data-fallback="${fallback}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.onerror=null}" />`;
+}
+
+export { logoImg };
 
 /** Featured popular tools with cart (BuySEO-style strip) */
 export const CATALOG_TOOLS = [
@@ -125,18 +224,23 @@ export const CATALOG_TOOLS = [
   };
 });
 
+function toToolCard(p, nameOverride) {
+  const name = nameOverride || p.name;
+  return {
+    id: p.id,
+    name,
+    cart: p.cart,
+    logo: logoFromName(name),
+    price: priceFor(p.id),
+  };
+}
+
 /** Full tool directory for “all tools” section */
-export const FULL_CATALOG = ALL_TOOLS.map((p) => ({
-  id: p.id,
-  name: p.name,
-  cart: p.cart,
-  logo: logoFromName(p.name),
-  price: null,
-}));
+export const FULL_CATALOG = ALL_TOOLS.map((p) => toToolCard(p));
 
 /** Semrush / Ahrefs first, then rest — used after hero with Load more */
 const PRIORITY_TOOL_IDS = [
-  104, // SEMRUSH
+  104, // SEMrush
   206, // Ahrefs
   19, // Moz
   31, // Majestic
@@ -145,8 +249,8 @@ const PRIORITY_TOOL_IDS = [
   105, // Grammarly
   35, // CapCut
   59, // SpyFu
-  123, // Claude
-  32, // Envato
+  52, // Claude
+  123, // Midjourney
   27, // Jasper
 ];
 
@@ -156,19 +260,14 @@ const DISPLAY_NAME = {
   31: 'Majestic',
   108: 'Canva Pro',
   106: 'ChatGPT Plus',
+  52: 'Claude AI',
+  123: 'Midjourney',
 };
 
 function toolCardFromId(id) {
   const p = PRODUCTS[id];
   if (!p) return null;
-  const name = DISPLAY_NAME[id] || p.name;
-  return {
-    id: p.id,
-    name,
-    cart: p.cart,
-    logo: logoFromName(name),
-    price: null,
-  };
+  return toToolCard(p, DISPLAY_NAME[id]);
 }
 
 const priorityTools = PRIORITY_TOOL_IDS.map(toolCardFromId).filter(Boolean);
@@ -337,7 +436,7 @@ export function bindPlanToggles(root = document) {
   });
 }
 
-export { cartFor, logoFromName };
+export { cartFor, logoFromName, domainFor };
 
 export const PROMISES = [
   {

@@ -8,6 +8,7 @@ import {
   FULL_CATALOG,
   renderFeaturedPlans,
   bindPlanToggles,
+  logoImg,
   PROMISES,
   ASK_FAQS,
   cartFor,
@@ -18,9 +19,12 @@ function toolCardHtml(t) {
   return `
     <article class="catalog-card">
       <div class="top">
-        <img src="${t.logo}" alt="${t.name}" loading="lazy" />
+        ${logoImg(t.logo, t.name)}
         <div>
           <h3>${t.name}</h3>
+          <div class="price-row" style="border:0;padding:0;margin:4px 0 0">
+            <span class="price">$${t.price}/mo</span>
+          </div>
         </div>
       </div>
       <a class="buy" href="${t.cart}" target="_blank" rel="noopener noreferrer">Buy Now →</a>

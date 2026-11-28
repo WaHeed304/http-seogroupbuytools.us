@@ -2011,12 +2011,13 @@ html[data-theme='light'] .promise-claim .struck {
 }
 
 .catalog-card img {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   object-fit: contain;
-  background: var(--bg-3);
-  padding: 4px;
+  background: transparent;
+  padding: 2px;
+  flex-shrink: 0;
 }
 
 .catalog-card h3 {
