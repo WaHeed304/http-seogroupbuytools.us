@@ -549,10 +549,9 @@ app.innerHTML = `
         <div class="faq-side">
           <div class="section-kicker">[07] Ask first</div>
           <h2>Ask before <em>you pay.</em></h2>
-          <p>Ask us on live chat, Telegram, email or phone, before you buy and after. Our WhatsApp channel is for announcements.</p>
+          <p>Ask us on live chat, WhatsApp, email or phone — before you buy and after.</p>
           <div class="faq-contacts">
             <a href="/contact.html" title="Live chat">${iconSvg.chat}</a>
-            <a href="https://t.me/" target="_blank" rel="noopener" title="Telegram">✈</a>
             <a href="${SITE.whatsapp}" target="_blank" rel="noopener" title="WhatsApp">☎</a>
             <a href="mailto:${SITE.email}" title="Email">✉</a>
             <a href="tel:${SITE.phoneTel}" title="Phone">⌁</a>
@@ -583,7 +582,7 @@ app.innerHTML = `
         <div class="red-cta-actions">
           <a class="btn-white" href="/tools.html">Browse all ${SITE.toolCount}+ tools →</a>
           <a class="btn-ghost" href="/contact.html">Ask us on live chat</a>
-          <p class="social">Follow us on <a href="#">Telegram</a>, <a href="${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> and <a href="#">Facebook</a>.</p>
+          <p class="social">Message us on <a href="${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp ${SITE.whatsappPhone}</a> or email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
         </div>
       </div>
     </section>

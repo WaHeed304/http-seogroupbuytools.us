@@ -11,9 +11,14 @@ export const SITE = {
   adminEmail: 'admin@seotoolsgroupbuy.us',
   phone: '520-733-5652',
   phoneTel: '+15207335652',
-  whatsapp: 'https://wa.me/15207335652',
+  whatsappPhone: '+44 7845 432224',
+  whatsappTel: '+447845432224',
+  whatsapp: 'https://wa.me/447845432224',
   address: '4735 Dogwood Lane',
   city: 'Tucson, AZ 85710',
+  region: 'AZ',
+  postalCode: '85710',
+  country: 'US',
   company: 'SEO Group Buy Tools',
   toolCount: 100,
   url: 'https://seogroupbuytools.us',
@@ -76,15 +81,8 @@ export function renderFooter() {
         <p class="footer-disc">We don’t sell cracked software, pirated license keys or stolen accounts.</p>
         <p class="footer-contact">
           <a href="mailto:${SITE.email}">${SITE.email}</a><br />
-          <a href="tel:${SITE.phoneTel}">${SITE.phone}</a>
-        </p>
-        <p class="footer-social">
-          <a href="#">Facebook</a> ·
-          <a href="#">Instagram</a> ·
-          <a href="#">LinkedIn</a> ·
-          <a href="#">X</a> ·
-          <a href="#">Telegram</a> ·
-          <a href="${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp channel</a>
+          <a href="tel:${SITE.phoneTel}">${SITE.phone}</a><br />
+          <a href="${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp ${SITE.whatsappPhone}</a>
         </p>
       </div>
       <div class="footer-link-cols">
@@ -132,7 +130,101 @@ export function renderFooter() {
   </footer>`;
 }
 
+export function injectLocalBusinessSchema() {
+  if (document.getElementById('sgb-schema')) return;
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE.url}/#organization`,
+        name: SITE.company,
+        url: SITE.url,
+        logo: `${SITE.url}/favicon.svg`,
+        email: SITE.email,
+        telephone: SITE.phoneTel,
+        sameAs: [SITE.whatsapp],
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            telephone: SITE.whatsappTel,
+            contactType: 'customer support',
+            availableLanguage: ['English'],
+            areaServed: 'Worldwide',
+          },
+          {
+            '@type': 'ContactPoint',
+            telephone: SITE.phoneTel,
+            contactType: 'customer service',
+            email: SITE.email,
+            areaServed: 'US',
+          },
+        ],
+      },
+      {
+        '@type': 'LocalBusiness',
+        '@id': `${SITE.url}/#localbusiness`,
+        name: SITE.company,
+        image: `${SITE.url}/favicon.svg`,
+        url: SITE.url,
+        telephone: SITE.phoneTel,
+        email: SITE.email,
+        priceRange: '$3-$100',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: SITE.address,
+          addressLocality: 'Tucson',
+          addressRegion: SITE.region,
+          postalCode: SITE.postalCode,
+          addressCountry: SITE.country,
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 32.2226,
+          longitude: -110.9747,
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '00:00',
+          closes: '23:59',
+        },
+        areaServed: ['Tucson', 'Arizona', 'United States', 'Worldwide'],
+        description:
+          'Group buy SEO, AI, and creative tools with shared seats and private accounts. Based in Tucson, AZ with 24/7 WhatsApp support.',
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE.url}/#website`,
+        url: SITE.url,
+        name: SITE.name,
+        publisher: { '@id': `${SITE.url}/#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE.url}/tools.html?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  };
+  const el = document.createElement('script');
+  el.type = 'application/ld+json';
+  el.id = 'sgb-schema';
+  el.textContent = JSON.stringify(data);
+  document.head.appendChild(el);
+}
+
 export function bindChrome() {
+  injectLocalBusinessSchema();
+
   const menuBtn = document.getElementById('menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   menuBtn?.addEventListener('click', () => mobileMenu?.classList.toggle('open'));

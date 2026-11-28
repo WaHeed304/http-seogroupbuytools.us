@@ -92,7 +92,7 @@ app.innerHTML = `
       <div>
         <h4>Contact Detail</h4>
         <p>Phone <a href="tel:${SITE.phoneTel}">${SITE.phone}</a></p>
-        <p><a href="${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp chat</a></p>
+        <p>WhatsApp <a href="${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.whatsappPhone}</a></p>
         <p>Email <a href="mailto:${SITE.email}">${SITE.email}</a><br /><a href="mailto:${SITE.emailAlt}">${SITE.emailAlt}</a></p>
       </div>
     </section>
