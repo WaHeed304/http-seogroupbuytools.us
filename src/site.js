@@ -52,9 +52,7 @@ export function renderNav(active = '') {
         ${link('/#faq', 'FAQ', 'faq')}
       </nav>
       <div class="nav-right">
-        <button class="icon-btn" type="button" aria-label="Search" id="nav-search">${iconSvg.search}</button>
         <button class="icon-btn" type="button" aria-label="Theme" id="theme-btn">${iconSvg.sun}</button>
-        <button class="icon-btn" type="button" aria-label="Cart">${iconSvg.cart}</button>
         <button class="nav-toggle" type="button" id="menu-btn" aria-label="Menu">${iconSvg.menu}</button>
       </div>
     </div>

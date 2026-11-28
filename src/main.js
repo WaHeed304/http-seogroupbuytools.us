@@ -692,11 +692,6 @@ loadMoreBtn?.addEventListener('click', () => {
 });
 
 bindPlanToggles();
-document.getElementById('nav-search')?.addEventListener('click', () => {
-  searchInput.focus();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
 const consoleEl = document.getElementById('console');
 let activeShelfId = SHELVES[0].id;
 
