@@ -451,7 +451,7 @@ export const PROMISES = [
     n: '02',
     claim: 'Trusted by 10,000+',
     title: 'See exactly who you’re paying.',
-    body: 'SEO Group Buy Tools · seogroupbuytools.us. Checkout on the same member cart: seogroupsbuy.com.',
+    body: 'SEO Group Buy Tools · seogroupbuytools.us. Checkout on the same member cart: pay.seogroupbuytools.us.',
     link: 'https://seogroupbuytools.us',
     linkLabel: 'Visit seogroupbuytools.us ↗',
   },
@@ -484,7 +484,7 @@ export const ASK_FAQS = [
   },
   {
     q: 'Do I get a username and password?',
-    a: 'Buy Now opens your cart on seogroupsbuy.com — the same links long-time members use. Access opens in the member dashboard after payment.',
+    a: 'Buy Now opens your cart on pay.seogroupbuytools.us — the same links long-time members use. Access opens in the member dashboard after payment.',
   },
   {
     q: 'When do I get access?',
@@ -496,7 +496,7 @@ export const ASK_FAQS = [
   },
   {
     q: 'How do Buy Now links work?',
-    a: 'Every Buy Now goes straight to https://seogroupsbuy.com/users/cart/index/product/id/PRODUCT_ID/c/ — no Google tracking params.',
+    a: 'Every Buy Now goes straight to https://pay.seogroupbuytools.us/ — no Google tracking params.',
   },
   {
     q: 'What if a tool stops working?',
