@@ -24,7 +24,7 @@ app.innerHTML = `
       </div>
       ${renderFeaturedPlans()}
       <div class="tsp-browse">
-        <a href="/tools.html">Browse all tools →</a>
+        <a href="/tools">Browse all tools →</a>
       </div>
     </section>
   </main>
