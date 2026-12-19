@@ -74,16 +74,16 @@ app.innerHTML = `
     <section class="contact-cols">
       <div>
         <h4>SEO Tools</h4>
-        <a href="/tools.html">Ahrefs</a>
-        <a href="/tools.html">SEMrush</a>
-        <a href="/tools.html">Moz Pro</a>
-        <a href="/tools.html">Majestic</a>
+        <a href="/tools">Ahrefs</a>
+        <a href="/tools">SEMrush</a>
+        <a href="/tools">Moz Pro</a>
+        <a href="/tools">Majestic</a>
       </div>
       <div>
         <h4>Content & Design</h4>
-        <a href="/tools.html">Grammarly</a>
-        <a href="/tools.html">Canva Pro</a>
-        <a href="/tools.html">WordAI</a>
+        <a href="/tools">Grammarly</a>
+        <a href="/tools">Canva Pro</a>
+        <a href="/tools">WordAI</a>
       </div>
       <div>
         <h4>Mailing Address</h4>
