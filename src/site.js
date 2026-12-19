@@ -49,10 +49,10 @@ export function renderNav(active = '') {
     <div class="nav-inner">
       <a href="/" class="logo">${logoMark()} ${SITE.shortName}</a>
       <nav class="nav-links">
-        ${link('/tools.html', 'Tools', 'tools')}
-        ${link('/plans.html', 'Plans', 'plans')}
+        ${link('/tools', 'Tools', 'tools')}
+        ${link('/plans', 'Plans', 'plans')}
         ${link('/#shelves', 'Shelves', 'shelves')}
-        ${link('/contact.html', 'Contact', 'contact')}
+        ${link('/contact', 'Contact', 'contact')}
         ${link('/#faq', 'Help', 'help')}
         ${link('/#faq', 'FAQ', 'faq')}
       </nav>
@@ -63,10 +63,10 @@ export function renderNav(active = '') {
     </div>
   </header>
   <div class="mobile-menu" id="mobile-menu">
-    <a href="/tools.html">Tools</a>
-    <a href="/plans.html">Plans</a>
+    <a href="/tools">Tools</a>
+    <a href="/plans">Plans</a>
     <a href="/#shelves">Shelves</a>
-    <a href="/contact.html">Contact</a>
+    <a href="/contact">Contact</a>
     <a href="/#faq">FAQ</a>
   </div>`;
 }
@@ -88,35 +88,35 @@ export function renderFooter() {
       <div class="footer-link-cols">
         <div class="footer-col">
           <h4>TOOLS</h4>
-          <a href="/tools.html">All tools</a>
-          <a href="/plans.html">Plans</a>
+          <a href="/tools">All tools</a>
+          <a href="/plans">Plans</a>
           <a href="/#shelves">Personal accounts</a>
           <a href="/#shelves">Tool limits</a>
-          <a href="/contact.html">Request a tool</a>
+          <a href="/contact">Request a tool</a>
           <h4 class="footer-legal-h">LEGAL</h4>
-          <a href="/contact.html">Terms of service</a>
-          <a href="/contact.html">Privacy policy</a>
+          <a href="/contact">Terms of service</a>
+          <a href="/contact">Privacy policy</a>
           <a href="/#faq">Refund policy</a>
-          <a href="/contact.html">Cookie settings</a>
+          <a href="/contact">Cookie settings</a>
         </div>
         <div class="footer-col">
           <h4>COMPANY</h4>
           <a href="/#promises">Trust & verification</a>
-          <a href="/contact.html">About us</a>
-          <a href="/contact.html">Editorial policy</a>
+          <a href="/contact">About us</a>
+          <a href="/contact">Editorial policy</a>
           <a href="/#promises">How we check</a>
           <a href="/#faq">Affiliate program</a>
-          <a href="/contact.html">Contact</a>
+          <a href="/contact">Contact</a>
         </div>
         <div class="footer-col">
           <h4>HELP</h4>
           <a href="/#faq">Help center</a>
-          <a href="/contact.html">Blog</a>
+          <a href="/contact">Blog</a>
           <a href="/#plans">Black Friday deals</a>
           <a href="https://seogroupsbuy.com/users/cart/index/product/id/104/c/" target="_blank" rel="noopener">Semrush coupon</a>
           <a href="/#faq">Refund & warranty policy</a>
           <a href="/#faq">Fair use policy</a>
-          <a href="/contact.html">Live chat</a>
+          <a href="/contact">Live chat</a>
         </div>
       </div>
     </div>
@@ -209,7 +209,7 @@ export function injectLocalBusinessSchema() {
         publisher: { '@id': `${SITE.url}/#organization` },
         potentialAction: {
           '@type': 'SearchAction',
-          target: `${SITE.url}/tools.html?q={search_term_string}`,
+          target: `${SITE.url}/tools?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
       },
