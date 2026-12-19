@@ -551,7 +551,7 @@ app.innerHTML = `
           <h2>Ask before <em>you pay.</em></h2>
           <p>Ask us on live chat, WhatsApp, email or phone — before you buy and after.</p>
           <div class="faq-contacts">
-            <a href="/contact.html" title="Live chat">${iconSvg.chat}</a>
+            <a href="/contact" title="Live chat">${iconSvg.chat}</a>
             <a href="${SITE.whatsapp}" target="_blank" rel="noopener" title="WhatsApp">☎</a>
             <a href="mailto:${SITE.email}" title="Email">✉</a>
             <a href="tel:${SITE.phoneTel}" title="Phone">⌁</a>
@@ -580,8 +580,8 @@ app.innerHTML = `
           <p>$3 gets you a Prime Video seat per 30 days. Semrush from $5. Everything else is one search away.</p>
         </div>
         <div class="red-cta-actions">
-          <a class="btn-white" href="/tools.html">Browse all ${SITE.toolCount}+ tools →</a>
-          <a class="btn-ghost" href="/contact.html">Ask us on live chat</a>
+          <a class="btn-white" href="/tools">Browse all ${SITE.toolCount}+ tools →</a>
+          <a class="btn-ghost" href="/contact">Ask us on live chat</a>
           <p class="social">Message us on <a href="${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp ${SITE.whatsappPhone}</a> or email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
         </div>
       </div>
