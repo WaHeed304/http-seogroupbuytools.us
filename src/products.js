@@ -1,7 +1,6 @@
 /** Member cart links — no ?_gl= tracking */
 
-const CART = (id) =>
-  id ? `https://seogroupsbuy.com/users/cart/index/product/id/${id}/c/` : null;
+const CART = (id) => (id ? 'https://pay.seogroupbuytools.us/' : null);
 
 /** Canonical products by PRODUCT_ID */
 export const PRODUCTS = {
