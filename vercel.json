@@ -1,14 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/tools", "destination": "/tools.html" },
-    { "source": "/plans", "destination": "/plans.html" },
-    { "source": "/contact", "destination": "/contact.html" }
-  ],
-  "redirects": [
-    { "source": "/tools.html", "destination": "/tools", "permanent": true },
-    { "source": "/plans.html", "destination": "/plans", "permanent": true },
-    { "source": "/contact.html", "destination": "/contact", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false
 }
