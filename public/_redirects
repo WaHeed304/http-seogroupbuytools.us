@@ -1,0 +1,7 @@
+/index.html / 301
+/tools.html /tools 301
+/plans.html /plans 301
+/contact.html /contact 301
+/tools /tools.html 200
+/plans /plans.html 200
+/contact /contact.html 200
