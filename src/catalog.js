@@ -13,7 +13,6 @@ function domainFor(name) {
   if (n.includes('bypass') || n.includes('gpt')) return n.includes('bypass') ? 'bypassgpt.ai' : 'openai.com';
   if (n.includes('claude')) return 'anthropic.com';
   if (n.includes('canva')) return 'canva.com';
-  if (n.includes('grammar')) return 'grammarly.com';
   if (n.includes('capcut')) return 'capcut.com';
   if (n.includes('moz')) return 'moz.com';
   if (n.includes('majestic')) return 'majestic.com';
@@ -147,7 +146,6 @@ function localLogo(name) {
   if (n.includes('claude')) return LOGOS.claude;
   if (n.includes('canva')) return LOGOS.canva;
   if (n.includes('semrush') || n.includes('semru')) return LOGOS.semrush;
-  if (n.includes('grammar')) return LOGOS.grammarly;
   if (n.includes('capcut')) return LOGOS.capcut;
   if (n.includes('moz')) return LOGOS.moz;
   if (n.includes('majestic')) return LOGOS.majestic;
@@ -246,7 +244,6 @@ const PRIORITY_TOOL_IDS = [
   31, // Majestic
   108, // Canva
   106, // ChatGPT Plus
-  105, // Grammarly
   35, // CapCut
   59, // SpyFu
   52, // Claude
@@ -294,7 +291,7 @@ export const FEATURED_PLANS = [
     popular: false,
     included: [
       'SEMrush Guru', 'Moz Pro', 'Majestic', 'KWFinder', 'Keyword Tool', 'Ubersuggest', 'Serpstat',
-      'AnswerThePublic', 'WooRank', 'SpyFu', 'SEOptimer', 'ChatGPT 4', 'Grammarly', 'WordAI',
+      'AnswerThePublic', 'WooRank', 'SpyFu', 'SEOptimer', 'ChatGPT 4', 'WordAI',
       'QuillBot', 'Spin Rewriter', 'WordHero', 'Wordtune', 'SmartCopy', 'ClosersCopy', 'Copy.ai',
       'Copymatic AI', 'Jasper AI', 'Writesonic', 'Rytr', 'Jenni AI', 'Canva Pro', 'Crello',
       'Envato Elements', 'Leonardo.AI', 'Freepik', 'Vecteezy', 'Storyblocks', 'Designs.ai',
@@ -316,7 +313,7 @@ export const FEATURED_PLANS = [
     included: [
       'Ahrefs', 'SEMrush Guru', 'Moz Pro', 'Majestic', 'KWFinder', 'Keyword Tool', 'Ubersuggest',
       'Serpstat', 'AnswerThePublic', 'WooRank', 'SpyFu', 'SEOptimer', 'ChatGPT 4', 'BypassGPT',
-      'Grammarly', 'Quetext Premium', 'WordAI', 'HIX.AI', 'QuillBot', 'Spin Rewriter', 'WordHero',
+      'Quetext Premium', 'WordAI', 'HIX.AI', 'QuillBot', 'Spin Rewriter', 'WordHero',
       'Wordtune', 'SmartCopy', 'ClosersCopy', 'Copymatic AI', 'Jasper AI', 'Writesonic', 'Rytr',
       'Jenni AI', 'Canva Pro', 'Crello', 'Envato Elements', 'Leonardo.AI', 'Freepik', 'Vecteezy',
       'Designs.ai', 'CapCut Pro', 'PicsArt', 'FotoJet', 'IconScout', 'Renderforest', 'InVideo',
@@ -337,7 +334,7 @@ export const FEATURED_PLANS = [
     included: [
       'Ahrefs', 'SEMrush Guru', 'Moz Pro', 'Majestic', 'KWFinder', 'Keyword Tool', 'Ubersuggest',
       'Serpstat', 'AnswerThePublic', 'WooRank', 'SpyFu', 'SEOptimer', 'SEO Site Checkup',
-      'ChatGPT 4', 'BypassGPT', 'Grammarly', 'Quetext Premium', 'WordAI', 'You.com AI', 'Claude AI',
+      'ChatGPT 4', 'BypassGPT', 'Quetext Premium', 'WordAI', 'You.com AI', 'Claude AI',
       'HIX.AI', 'Copy.ai', 'Jasper AI', 'Copymatic AI', 'StealthWriter AI', 'Jenni AI', 'QuillBot',
       'Spin Rewriter', 'WordHero', 'Wordtune', 'SmartCopy', 'ClosersCopy', 'WriterZen', 'Writesonic',
       'Rytr', 'Canva Pro', 'Crello', 'Envato Elements', 'Leonardo.AI', 'Freepik', 'Vecteezy',
@@ -358,7 +355,7 @@ export const FEATURED_PLANS = [
     highlights: ['Essential SEO', 'Basic Design', 'Entertainment'],
     popular: false,
     included: [
-      'SEMrush Guru', 'Moz Pro', 'Ubersuggest', 'WooRank', 'Grammarly', 'WordAI', 'QuillBot',
+      'SEMrush Guru', 'Moz Pro', 'Ubersuggest', 'WooRank', 'WordAI', 'QuillBot',
       'Canva', 'Crello', 'Envato Elements', 'FotoJet', 'InVideo', 'Netflix', 'Prime Video',
       'BuzzSumo', 'PicMonkey', 'Motion Array', 'Skillshare', 'Turnitin', 'LinkedIn Learning',
     ],
@@ -372,7 +369,7 @@ export const FEATURED_PLANS = [
     highlights: ['AI Writing Suite', 'Content Tools', 'Grammar Check'],
     popular: false,
     included: [
-      'ChatGPT 4', 'BypassGPT', 'Grammarly', 'Quetext', 'WordAI', 'You.com AI', 'Claude AI',
+      'ChatGPT 4', 'BypassGPT', 'Quetext', 'WordAI', 'You.com AI', 'Claude AI',
       'HIX.AI', 'Copymatic AI', 'Jasper AI', 'Copy.ai', 'StealthWriter AI', 'Jenni AI',
       'Spin Rewriter', 'QuillBot', 'WordHero', 'SmartCopy', 'Wordtune', 'ClosersCopy', 'WriterZen',
       'Writesonic', 'Rytr', 'Canva', 'Crello', 'WordTracker', 'Motion Array', 'Prezi', 'Turnitin',
