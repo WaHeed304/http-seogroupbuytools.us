@@ -81,7 +81,6 @@ app.innerHTML = `
       </div>
       <div>
         <h4>Content & Design</h4>
-        <a href="/tools">Grammarly</a>
         <a href="/tools">Canva Pro</a>
         <a href="/tools">WordAI</a>
       </div>
