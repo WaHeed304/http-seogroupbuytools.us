@@ -11,7 +11,6 @@ export const LOGOS = {
   ahrefs: L('ahrefs.com'),
   semrush: local('semrush'),
   notion: local('notion'),
-  grammarly: local('grammarly'),
   capcut: local('capcut'),
   claude: local('claude'),
   moz: local('moz'),
@@ -91,7 +90,6 @@ export const PACKS = [
         title: 'Write and polish',
         tools: [
           { name: 'ChatGPT 4', price: '$10', logo: LOGOS.openai },
-          { name: 'Grammarly', price: '$5', logo: LOGOS.grammarly },
           { name: 'Jasper AI', price: '$10', logo: LOGOS.jasper },
         ],
       },
@@ -215,7 +213,7 @@ export const PACKS = [
     id: 'writing',
     productId: 11,
     label: 'I write for clients',
-    icons: [LOGOS.openai, LOGOS.grammarly, LOGOS.quillbot],
+    icons: [LOGOS.openai, LOGOS.quillbot],
     forWho: 'For writers and copywriters',
     name: "Writer's Pack",
     tagline: '30+ tools for $15 every 30 days.',
@@ -236,7 +234,6 @@ export const PACKS = [
       {
         title: 'Polish and check',
         tools: [
-          { name: 'Grammarly', price: '$5', logo: LOGOS.grammarly },
           { name: 'QuillBot', price: '$5', logo: LOGOS.quillbot },
           { name: 'Turnitin', price: '$5', logo: LOGOS.turnitin },
         ],
@@ -271,7 +268,6 @@ export const PACKS = [
         tools: [
           { name: 'ChatGPT 4', price: '$10', logo: LOGOS.openai },
           { name: 'Turnitin', price: '$5', logo: LOGOS.turnitin },
-          { name: 'Grammarly', price: '$5', logo: LOGOS.grammarly },
         ],
       },
     ],
@@ -371,7 +367,6 @@ export const PACKS = [
         tools: [
           { name: 'Semrush Guru', price: '$5', logo: LOGOS.semrush },
           { name: 'Canva', price: '$5', logo: LOGOS.canva },
-          { name: 'Grammarly', price: '$5', logo: LOGOS.grammarly },
         ],
       },
     ],
