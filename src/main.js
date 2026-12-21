@@ -54,7 +54,6 @@ const logoFor = (name) => {
   if (n.includes('canva')) return LOGOS.canva;
   if (n.includes('semrush')) return LOGOS.semrush;
   if (n.includes('ahrefs')) return LOGOS.ahrefs;
-  if (n.includes('grammarly')) return LOGOS.grammarly;
   if (n.includes('capcut')) return LOGOS.capcut;
   if (n.includes('moz')) return LOGOS.moz;
   if (n.includes('majestic')) return LOGOS.majestic;
