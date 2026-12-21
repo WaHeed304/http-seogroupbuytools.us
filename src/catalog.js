@@ -366,7 +366,7 @@ export const FEATURED_PLANS = [
     eyebrow: 'For content creators',
     price: 15,
     toolsLabel: '30+ tools',
-    highlights: ['AI Writing Suite', 'Content Tools', 'Grammar Check'],
+    highlights: ['AI Writing Suite', 'Content Tools', 'Writing Tools'],
     popular: false,
     included: [
       'ChatGPT 4', 'BypassGPT', 'Quetext', 'WordAI', 'You.com AI', 'Claude AI',
