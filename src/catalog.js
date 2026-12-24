@@ -48,7 +48,6 @@ function domainFor(name) {
   if (n.includes('indexification')) return 'indexification.com';
   if (n.includes('chaupal')) return 'chaupal.tv';
   if (n.includes('eleven')) return 'elevenlabs.io';
-  if (n.includes('screaming')) return 'screamingfrog.co.uk';
   if (n.includes('surfer')) return 'surferseo.com';
   if (n.includes('vidiq')) return 'vidiq.com';
   if (n.includes('heygen')) return 'heygen.com';
