@@ -1,4 +1,5 @@
 import './style.css';
+import './payment-cta.js';
 import { TICKER, SHELVES, SEARCH_TOOLS, REVIEWS } from './data.js';
 import { SITE, renderNav, renderFooter, bindChrome } from './site.js';
 import { LOGOS, HERO_FLOATS, PACKS, BYO } from './packs.js';
